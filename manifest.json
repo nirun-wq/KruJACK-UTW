@@ -1,0 +1,9 @@
+{
+  "name": "Fraction Compare • UTW",
+  "short_name": "FractionUTW",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b57d0",
+  "icons": []
+}

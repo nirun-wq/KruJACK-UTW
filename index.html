@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Fraction Compare • UTW</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <h1>Fraction Compare • UTW</h1>
+  <div class="row">
+    <select id="langSel" aria-label="language">
+      <option value="th" selected>ไทย</option>
+      <option value="en">English</option>
+    </select>
+    <button id="installBtn" class="ghost">ติดตั้ง</button>
+    <button id="resetBtn" class="ghost">รีเซ็ตความคืบหน้า</button>
+  </div>
+</header>
+
+<main>
+  <section id="config" class="card">
+    <div class="row wrap">
+      <label data-i18n="module">เลือกโมดูล:
+        <select id="module">
+          <option value="sameDen">M1: ส่วนเท่ากัน</option>
+          <option value="sameNum">M2: เศษเท่ากัน</option>
+          <option value="general" selected>M3: ทั่วไป (บวก)</option>
+          <option value="mixed">M6: จำนวนคละ</option>
+          <option value="signed">M7: เศษส่วนลบ</option>
+          <option value="sort">M8: เรียงลำดับหลายจำนวน</option>
+        </select>
+      </label>
+      <label data-i18n="level">ระดับ:
+        <select id="level">
+          <option value="easy">ง่าย</option>
+          <option value="std" selected>มาตรฐาน</option>
+          <option value="hard">ยาก</option>
+        </select>
+      </label>
+      <label data-i18n="count">
+        จำนวนข้อ:
+        <input id="numItems" type="number" value="10" min="5" max="30"/>
+      </label>
+      <button id="start" class="primary">เริ่มฝึก</button>
+    </div>
+    <p class="muted" id="tip">คำแนะนำ: ใช้วิธีมากกว่า 1 วิธี (ทำส่วนให้เท่ากัน, คูณไขว้/ค่าบวก, เส้นจำนวน, ค่าอ้างอิง 0/½/1)</p>
+  </section>
+
+  <section id="practice" class="card hidden">
+    <div class="row space-between">
+      <div><span data-i18n="q">ข้อที่</span> <span id="qnum">1</span>/<span id="qtotal">10</span></div>
+      <div><span data-i18n="score">คะแนน</span>: <span id="score">0</span></div>
+    </div>
+
+    <div id="questionArea">
+      <canvas id="numberLine" width="760" height="160" aria-label="เส้นจำนวน"></canvas>
+      <div id="question" class="qtext"></div>
+      <div id="choices" class="choices"></div>
+      <div id="sortArea" class="hidden"></div>
+    </div>
+
+    <div class="row">
+      <button id="explainBtn" class="ghost">อธิบาย</button>
+      <button id="skipBtn" class="ghost">ข้าม</button>
+      <button id="nextBtn" class="primary hidden">ข้อต่อไป</button>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+  </section>
+
+  <section id="report" class="card hidden">
+    <h2 data-i18n="summary">สรุปผล</h2>
+    <p><span data-i18n="correct">ถูก</span> <b id="correctCount">0</b> <span data-i18n="of">จาก</span> <b id="totalCount">0</b> ( <b id="percent">0</b>% )</p>
+    <div id="weaknesses"></div>
+    <div class="row">
+      <button id="again">เริ่มใหม่</button>
+      <button id="toConfig" class="ghost">กลับหน้าตั้งค่า</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>© 2025 UTW • PWA Offline • Local progress • v1</small>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.remove('ghost');
+  });
+  installBtn?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.classList.add('ghost');
+  });
+</script>
+</body>
+</html>

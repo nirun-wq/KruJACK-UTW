@@ -1,0 +1,24 @@
+
+:root { --bg:#0b57d00d; --card:#fff; --text:#111; --muted:#666; --primary:#0b57d0; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif; color:var(--text); background:var(--bg); }
+header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#fff; position:sticky; top:0; border-bottom:1px solid #eee;}
+h1 { margin:0; font-size:20px; }
+main { max-width:900px; margin:20px auto; padding:0 12px; }
+.card { background:var(--card); border:1px solid #eee; border-radius:12px; padding:16px; box-shadow: 0 8px 20px rgba(0,0,0,.05); }
+.hidden { display:none !important; }
+.row { display:flex; gap:12px; align-items:center; }
+.row.wrap { flex-wrap: wrap; }
+.space-between { justify-content:space-between; }
+label { margin-right:12px; }
+select, button, input[type=number] { font-size:16px; padding:8px 12px; border-radius:8px; border:1px solid #ddd; background:#fff; }
+button.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+button.ghost { background:#fff; color:var(--primary); border-color:var(--primary); }
+.qtext { font-size:28px; margin:10px 0 6px; text-align:center; }
+.choices { display:flex; justify-content:center; gap:12px; margin:6px 0 8px; flex-wrap: wrap;}
+.choices button { min-width:64px; font-weight:700; }
+.feedback { min-height:40px; margin-top:8px; font-size:16px; color:var(--muted); }
+#sortArea { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:8px 0; }
+.draggable { padding:8px 12px; background:#f7f7f7; border:1px dashed #ccc; border-radius:8px; cursor:grab; }
+.muted { color:var(--muted); }
+footer { text-align:center; padding:24px 8px; color:var(--muted); }
